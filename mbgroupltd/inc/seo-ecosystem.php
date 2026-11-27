@@ -24,6 +24,7 @@ if (!function_exists('mbgroupltd_seo_locations')) {
             'liverpool' => 'Liverpool',
             'north-london' => 'North London',
             'potters-bar' => 'Potters Bar',
+            'hertfordshire' => 'Hertfordshire',
             'cardiff' => 'Cardiff',
             'sheffield' => 'Sheffield',
         ];
@@ -95,6 +96,7 @@ if (!function_exists('mbgroupltd_location_content_signals')) {
             'kent' => ['housing' => 'mixed commuter towns and semi-rural homes', 'seasonal' => 'preventive servicing demand before winter', 'coverage_note' => 'CT, ME, TN and DA service coverage'],
             'liverpool' => ['housing' => 'urban terraces and suburban family properties', 'seasonal' => 'high urgent-repair demand in cold periods', 'coverage_note' => 'L postcodes across the city region'],
             'north-london' => ['housing' => 'period terraces, flats, and high-density residential streets', 'seasonal' => 'high boiler load during winter in older homes', 'coverage_note' => 'N postcodes and surrounding boroughs'],
+            'hertfordshire' => ['housing' => '1930s semis, commuter-belt family homes, new-build estates and period properties in market towns', 'seasonal' => 'winter breakdowns on ageing combi boilers and autumn servicing demand', 'coverage_note' => 'EN, AL, WD and SG postcodes across Hertfordshire'],
             'potters-bar' => ['housing' => '1930s semis, detached family homes and newer estates around EN6', 'seasonal' => 'winter breakdowns on older combi boilers in family houses', 'coverage_note' => 'Potters Bar, Little Heath, South Mimms and nearby EN postcodes'],
             'cardiff' => ['housing' => 'city terraces, apartments, and suburban homes', 'seasonal' => 'increased emergency breakdowns in winter', 'coverage_note' => 'CF districts across Cardiff'],
             'sheffield' => ['housing' => 'hillside housing, terraces, and suburban family homes', 'seasonal' => 'winter demand for annual service and fault response', 'coverage_note' => 'S postcodes across Sheffield'],

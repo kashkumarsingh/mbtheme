@@ -32,7 +32,7 @@ $dc_map_areas = [
                             <a class="dc-pill" href="<?php echo esc_url(home_url('/boiler-installation-surrey/')); ?>">Surrey</a>
                             <a class="dc-pill" href="<?php echo esc_url(home_url('/boiler-installation-kent/')); ?>">Kent</a>
                             <a class="dc-pill" href="<?php echo esc_url(home_url('/boiler-installation-bromley/')); ?>">Bromley</a>
-                            <a class="dc-pill" href="<?php echo esc_url(home_url('/quote/')); ?>">Hertfordshire</a>
+                            <a class="dc-pill" href="<?php echo esc_url(home_url('/boiler-installation-hertfordshire/')); ?>">Hertfordshire</a>
                         </div>
                     </div>
                     <div style="max-width:640px;"><?php get_template_part('template-parts/dc/quote-side', null, ['title' => 'Get your fixed price quote']); ?></div>

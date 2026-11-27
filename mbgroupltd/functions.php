@@ -301,6 +301,42 @@ function mbgroupltd_ensure_potters_bar_pages()
 add_action('init', 'mbgroupltd_ensure_potters_bar_pages', 21);
 
 /**
+ * Hertfordshire installation page (head office is in Potters Bar, EN6).
+ * Created on first load, like the Potters Bar pages; page-boiler-installation-hertfordshire.php supplies the layout.
+ */
+function mbgroupltd_ensure_hertfordshire_page()
+{
+    $slug = 'boiler-installation-hertfordshire';
+    if (get_option('mbgroupltd_hertfordshire_page_ready') && get_page_by_path($slug) instanceof WP_Post) {
+        return;
+    }
+
+    $existing = get_page_by_path($slug);
+    if ($existing instanceof WP_Post) {
+        if ($existing->post_status !== 'publish') {
+            wp_update_post(['ID' => (int) $existing->ID, 'post_status' => 'publish']);
+        }
+        update_post_meta((int) $existing->ID, '_wp_page_template', 'page-boiler-installation-hertfordshire.php');
+    } else {
+        $page_id = wp_insert_post([
+            'post_title' => 'Boiler Installation Hertfordshire',
+            'post_name' => $slug,
+            'post_status' => 'publish',
+            'post_type' => 'page',
+            'post_content' => '',
+            'post_author' => 1,
+        ], true);
+        if (is_wp_error($page_id) || !$page_id) {
+            return;
+        }
+        update_post_meta((int) $page_id, '_wp_page_template', 'page-boiler-installation-hertfordshire.php');
+    }
+
+    update_option('mbgroupltd_hertfordshire_page_ready', 1, false);
+}
+add_action('init', 'mbgroupltd_ensure_hertfordshire_page', 21);
+
+/**
  * /blog/ was a second WordPress install. After that folder is removed,
  * the main site needs a Page with slug blog set as the posts page.
  */

@@ -88,7 +88,7 @@ if (!function_exists('mbgroupltd_render_boiler_repair_location_page')) {
                             ['How much does a boiler repair cost in ' . $location_label . '?', 'Repairs start from &pound;85, with clear fixed pricing agreed before any work begins.'],
                             ['Can you repair my boiler today?', 'Same-day diagnosis is available across ' . $location_label . ' where capacity allows.'],
                             ['Should I repair or replace my boiler?', 'We will tell you honestly. If a repair is uneconomical, we can quote a fixed price for a new boiler.'],
-                            ['Do you cover my area?', 'We cover ' . $location_label . ' and surrounding areas. Enter your postcode in the quote form to check instantly.'],
+                            ['Do you cover my area?', 'We cover ' . (function_exists('mbgroupltd_location_content_signals') ? mbgroupltd_location_content_signals($location_slug)['coverage_note'] : $location_label . ' and surrounding areas') . '. Enter your postcode in the quote form to check instantly.'],
                         ];
                         foreach ($dc_faqs as $dc_f) :
                         ?>
@@ -103,23 +103,13 @@ if (!function_exists('mbgroupltd_render_boiler_repair_location_page')) {
 
             <section style="background:#fff;">
                 <div class="dc-container" style="padding-top:72px;padding-bottom:72px;">
-                    <h2 class="dc-h2" style="margin-bottom:12px;">What <?php echo esc_html($location_label); ?> homeowners say</h2>
+                    <h2 class="dc-h2" style="margin-bottom:12px;">What our customers say</h2>
                     <?php echo mbgroupltd_google_review_links_html(); ?>
                     <div class="dc-cards-3">
                         <div class="dc-card dc-review">
                             <div class="dc-stars" role="img" aria-label="Rated 5 out of 5 stars"></div>
                             <p style="margin-top:12px;">Rang on a Sunday evening in January. An engineer was at my door within an hour and fitted a new combi boiler the next morning. Professional and fairly priced.</p>
                             <b>Sarah R.</b> <span class="dc-mut">Brixton, London</span>
-                        </div>
-                        <div class="dc-card dc-review">
-                            <div class="dc-stars" role="img" aria-label="Rated 5 out of 5 stars"></div>
-                            <p style="margin-top:12px;">Got three quotes and MeraBoiler were the most competitive. The engineer was professional, tidy and explained everything clearly.</p>
-                            <b>Mohammed K.</b> <span class="dc-mut">Edgbaston, Birmingham</span>
-                        </div>
-                        <div class="dc-card dc-review">
-                            <div class="dc-stars" role="img" aria-label="Rated 5 out of 5 stars"></div>
-                            <p style="margin-top:12px;">Called on a Tuesday morning with no hot water. Fixed quote by lunchtime and a new boiler fitted the next day. No surprises.</p>
-                            <b>James P.</b> <span class="dc-mut">Clifton, Bristol</span>
                         </div>
                     </div>
                 </div>
