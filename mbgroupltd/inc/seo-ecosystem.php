@@ -354,10 +354,41 @@ if (!function_exists('mbgroupltd_legacy_seo_redirects')) {
             '/next-day-boiler-installation/' => '/boiler-installation/',
             '/central-heating-service-london/' => '/boiler-service-london/',
             '/boiler-service/' => '/boiler-service-london/',
+            '/contact/' => '/contact-us/',
+            '/locations/' => '/service-areas/',
+            '/index.html/' => '/',
+            '/service/boiler-service-london/' => '/boiler-service-london/',
+            '/boiler-service-sheffield-2/' => '/boiler-service-sheffield/',
+            '/worcester-bosch-boiler-support/' => '/boiler-repair/',
         ];
 
         if (isset($redirects[$path])) {
             wp_safe_redirect(home_url($redirects[$path]), 301);
+            exit;
+        }
+
+        // Retired brand pages (/ariston-boiler-service-leeds/) -> the generic
+        // city page, or the service hub when no city page exists.
+        if (preg_match('#^/(?:vaillant|worcester-bosch|glowworm|glowwarm|ariston)-boiler-(installation|repair|service)(?:-([a-z0-9-]+))?/$#', $path, $brand)) {
+            $hub = [
+                'installation' => '/boiler-installation/',
+                'repair' => '/boiler-repair/',
+                'service' => '/boiler-service-london/',
+            ];
+            $target = $hub[$brand[1]];
+            if (!empty($brand[2])) {
+                $city_slug = 'boiler-' . $brand[1] . '-' . $brand[2];
+                if (get_page_by_path($city_slug, OBJECT, 'page')) {
+                    $target = '/' . $city_slug . '/';
+                }
+            }
+            wp_safe_redirect(home_url($target), 301);
+            exit;
+        }
+
+        // Old /boiler-guide/faqs/{slug}/ and feed URLs go to the blog index.
+        if (preg_match('#^/boiler-guide/(?:faqs/.+|[a-z0-9-]+/feed)/$#', $path)) {
+            wp_safe_redirect(home_url('/blog/'), 301);
             exit;
         }
 
