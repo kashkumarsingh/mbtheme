@@ -8,13 +8,6 @@ $dc_map_areas = [
     ['london', 'London and the South East', ['London', 'North London', 'Bromley', 'Surrey', 'Kent'], '79.34%', '81.03%', 'london'],
     ['hertfordshire', 'Hertfordshire', ['Hertfordshire'], '73.50%', '77.00%', 'hertfordshire'],
     ['southampton', 'Southampton', ['Southampton'], '66.95%', '87.67%', 'southampton'],
-    ['bristol', 'Bristol', ['Bristol'], '55.46%', '81.62%', 'bristol'],
-    ['gloucester', 'Gloucester', ['Gloucester'], '58.85%', '77.06%', 'gloucester'],
-    ['midlands', 'Birmingham and Coventry', ['Birmingham', 'Coventry'], '64.08%', '70.56%', 'birmingham'],
-    ['nottingham', 'Nottingham', ['Nottingham'], '69.34%', '64.95%', 'nottingham'],
-    ['manchester', 'Manchester', ['Manchester'], '58.81%', '59.10%', 'manchester'],
-    ['liverpool', 'Liverpool', ['Liverpool'], '51.54%', '59.91%', 'liverpool'],
-    ['leeds', 'Leeds', ['Leeds'], '65.54%', '55.55%', 'leeds'],
 ];
 ?>
 
@@ -90,9 +83,6 @@ $dc_map_areas = [
                         <?php
                         $dc_groups = [
                             ['London and the South East', [['London', '/boiler-installation-london/'], ['North London', '/boiler-installation-north-london/'], ['Potters Bar', '/boiler-installation-potters-bar/'], ['Bromley', '/boiler-installation-bromley/'], ['Surrey', '/boiler-installation-surrey/'], ['Kent', '/boiler-installation-kent/'], ['Southampton', '/boiler-installation-southampton/'], ['Hertfordshire', '/quote/']]],
-                            ['Midlands', [['Birmingham', '/boiler-installation-birmingham/'], ['Coventry', '/boiler-installation-coventry/'], ['Nottingham', '/boiler-installation-nottingham/']]],
-                            ['North', [['Manchester', '/boiler-installation-manchester/'], ['Leeds', '/boiler-installation-leeds/'], ['Liverpool', '/boiler-installation-liverpool/']]],
-                            ['South West', [['Bristol', '/boiler-installation-bristol/'], ['Gloucester', '/boiler-installation-gloucester/']]],
                         ];
                         foreach ($dc_groups as $dc_g) :
                         ?>

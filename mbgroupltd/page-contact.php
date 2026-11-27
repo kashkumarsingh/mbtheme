@@ -48,7 +48,7 @@ $dc_wa = 'https://api.whatsapp.com/send/?phone=447894020000&text=Hi+Meraboiler+I
                 <div class="dc-areas__grid">
                     <?php
                     $dc_home = static fn($path) => esc_url(home_url($path));
-                    foreach ([['London', '/boiler-installation-london/'], ['Bristol', '/boiler-installation-bristol/'], ['Birmingham', '/boiler-installation-birmingham/'], ['Manchester', '/boiler-installation-manchester/'], ['Leeds', '/boiler-installation-leeds/'], ['Coventry', '/boiler-installation-coventry/'], ['Nottingham', '/boiler-installation-nottingham/'], ['Surrey', '/boiler-installation-surrey/'], ['Bromley', '/boiler-installation-bromley/'], ['Gloucester', '/boiler-installation-gloucester/'], ['Southampton', '/boiler-installation-southampton/'], ['Kent', '/boiler-installation-kent/'], ['Liverpool', '/boiler-installation-liverpool/'], ['North London', '/boiler-installation-north-london/'], ['Potters Bar', '/boiler-installation-potters-bar/'], ['View all areas', '/service-areas/'], ['Repair near me', '/boiler-repair-near-me/']] as $dc_a) :
+                    foreach ([['London', '/boiler-installation-london/'], ['Surrey', '/boiler-installation-surrey/'], ['Bromley', '/boiler-installation-bromley/'], ['Southampton', '/boiler-installation-southampton/'], ['Kent', '/boiler-installation-kent/'], ['North London', '/boiler-installation-north-london/'], ['Potters Bar', '/boiler-installation-potters-bar/'], ['View all areas', '/service-areas/'], ['Repair near me', '/boiler-repair-near-me/']] as $dc_a) :
                     ?>
                     <a class="dc-card dc-areas__card" href="<?php echo $dc_home($dc_a[1]); ?>"><?php echo esc_html($dc_a[0]); ?></a>
                     <?php endforeach; ?>
@@ -63,7 +63,7 @@ $dc_wa = 'https://api.whatsapp.com/send/?phone=447894020000&text=Hi+Meraboiler+I
                     <?php
                     $dc_faqs = [
                         ['How much does a new boiler cost?', 'A like-for-like combi swap starts from around &pound;1,680 fully fitted. Your fixed quote depends on the boiler model, controls and any pipework changes, agreed in writing before we start.'],
-                        ['Do you cover my area?', 'We install and repair across London and the surrounding areas, plus Bristol, Birmingham, Manchester, Leeds and more. Enter your postcode in the quote form to check instantly.'],
+                        ['Do you cover my area?', 'We install and repair across London and the surrounding areas, up to about 70 to 80 miles out, including Surrey, Kent, Hertfordshire and the South East. Enter your postcode in the quote form to check instantly.'],
                         ['How long does a boiler installation take?', 'Most straightforward combi swaps are done in a day. Conversions or system moves can take two to three days. We&rsquo;ll confirm the plan at the survey.'],
                         ['Are your engineers Gas Safe registered?', 'Yes. Every MeraBoiler engineer is Gas Safe registered. Feel free to ask to see ID on arrival.'],
                     ];

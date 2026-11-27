@@ -5,7 +5,7 @@
         <div class="dc-areas__grid">
             <?php
             $mb_home = static fn($path) => esc_url(home_url($path));
-            foreach ([['London', '/boiler-service-london/'], ['Sheffield', '/boiler-service-sheffield/'], ['Boiler service near you', '/boiler-service-london/'], ['View all locations', '/service-areas/']] as $dc_a) :
+            foreach ([['London', '/boiler-service-london/'], ['Boiler service near you', '/boiler-service-london/'], ['View all locations', '/service-areas/']] as $dc_a) :
             ?>
             <a class="dc-card dc-areas__card" href="<?php echo $mb_home($dc_a[1]); ?>"><?php echo esc_html($dc_a[0]); ?></a>
             <?php endforeach; ?>

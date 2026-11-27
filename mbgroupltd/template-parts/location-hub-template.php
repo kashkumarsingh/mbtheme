@@ -74,7 +74,7 @@ if (!function_exists('mbgroupltd_render_location_hub_page')) {
                     <div class="dc-areas__grid">
                         <?php
                         $dc_home = static fn($path) => esc_url(home_url($path));
-                        foreach ([['London', '/boiler-installation-london/'], ['Bristol', '/boiler-installation-bristol/'], ['Birmingham', '/boiler-installation-birmingham/'], ['Manchester', '/boiler-installation-manchester/'], ['Leeds', '/boiler-installation-leeds/'], ['Coventry', '/boiler-installation-coventry/'], ['Nottingham', '/boiler-installation-nottingham/'], ['Surrey', '/boiler-installation-surrey/'], ['Bromley', '/boiler-installation-bromley/'], ['Gloucester', '/boiler-installation-gloucester/'], ['Southampton', '/boiler-installation-southampton/'], ['Kent', '/boiler-installation-kent/'], ['Liverpool', '/boiler-installation-liverpool/'], ['North London', '/boiler-installation-north-london/'], ['Potters Bar', '/boiler-installation-potters-bar/'], ['View all areas', '/service-areas/'], ['Repair near me', '/boiler-repair-near-me/']] as $dc_a) :
+                        foreach ([['London', '/boiler-installation-london/'], ['Surrey', '/boiler-installation-surrey/'], ['Bromley', '/boiler-installation-bromley/'], ['Southampton', '/boiler-installation-southampton/'], ['Kent', '/boiler-installation-kent/'], ['North London', '/boiler-installation-north-london/'], ['Potters Bar', '/boiler-installation-potters-bar/'], ['View all areas', '/service-areas/'], ['Repair near me', '/boiler-repair-near-me/']] as $dc_a) :
                         ?>
                         <a class="dc-card dc-areas__card" href="<?php echo $dc_home($dc_a[1]); ?>"><?php echo esc_html($dc_a[0]); ?></a>
                         <?php endforeach; ?>

@@ -54,7 +54,7 @@ $dc_quote = esc_url(home_url('/quote/'));
                 <div class="dc-areas__grid">
                     <?php
                     $dc_home = static fn($path) => esc_url(home_url($path));
-                    foreach ([['London', '/boiler-repair-london/'], ['Bristol', '/boiler-repair-bristol/'], ['Birmingham', '/boiler-repair-birmingham/'], ['Manchester', '/boiler-repair-manchester/'], ['Leeds', '/boiler-repair-leeds/'], ['Coventry', '/boiler-repair-coventry/'], ['Nottingham', '/boiler-repair-nottingham/'], ['Surrey', '/boiler-repair-surrey/'], ['Bromley', '/boiler-repair-bromley/'], ['Gloucester', '/boiler-repair-gloucester/'], ['Southampton', '/boiler-repair-southampton/'], ['Kent', '/boiler-repair-kent/'], ['Liverpool', '/boiler-repair-liverpool/'], ['North London', '/boiler-repair-north-london/'], ['Potters Bar', '/boiler-repair-potters-bar/'], ['View all areas', '/service-areas/'], ['Repair near me', '/boiler-repair-near-me/']] as $dc_a) :
+                    foreach ([['London', '/boiler-repair-london/'], ['Surrey', '/boiler-repair-surrey/'], ['Bromley', '/boiler-repair-bromley/'], ['Southampton', '/boiler-repair-southampton/'], ['Kent', '/boiler-repair-kent/'], ['North London', '/boiler-repair-north-london/'], ['Potters Bar', '/boiler-repair-potters-bar/'], ['View all areas', '/service-areas/'], ['Repair near me', '/boiler-repair-near-me/']] as $dc_a) :
                     ?>
                     <a class="dc-card dc-areas__card" href="<?php echo $dc_home($dc_a[1]); ?>"><?php echo esc_html($dc_a[0]); ?></a>
                     <?php endforeach; ?>
