@@ -42,6 +42,7 @@
                             <p>Free, no obligation. Fixed prices, parts and labour included.</p>
                             <a class="dc-btn" href="<?php echo esc_url(home_url('/quote/')); ?>">Get a free quote</a>
                         </div>
+                        <?php $dc_body = (string) get_post_field('post_content', get_the_ID()); if (strpos($dc_body, 'wp-block-yoast-faq-block') === false && (!function_exists('mbgroupltd_extract_post_faqs') || !mbgroupltd_extract_post_faqs($dc_body))) : /* posts with their own FAQs (Yoast block or H2/H3 section) already show and mark them up in the body */ ?>
                         <h2 class="dc-h2" style="font-size:30px;margin-bottom:20px;">Common questions</h2>
                         <div class="dc-faq__grid" style="grid-template-columns:1fr;">
                             <?php
@@ -58,6 +59,7 @@
                             </details>
                             <?php endforeach; ?>
                         </div>
+                        <?php endif; ?>
                         <div class="dc-author">
                             <div class="dc-author__avatar" aria-hidden="true"><?php echo esc_html($dc_initials ?: 'MB'); ?></div>
                             <div><b><?php echo esc_html($dc_author_name); ?></b><span>MeraBoiler</span><span><?php echo esc_html($dc_bio); ?></span></div>

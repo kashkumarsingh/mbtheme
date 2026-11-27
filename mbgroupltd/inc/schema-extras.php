@@ -114,6 +114,56 @@ function mbgroupltd_faq_page_schema()
     ];
 }
 
+/**
+ * Pull Q&A pairs from a post's own "FAQs" section (an H2 named FAQs followed by
+ * H3 question / paragraph answer pairs, up to the next H2).
+ *
+ * @return array<int, array{0:string,1:string}>
+ */
+function mbgroupltd_extract_post_faqs($content)
+{
+    $content = (string) $content;
+    if (!preg_match('~<h2[^>]*>\s*(?:FAQs?|Frequently asked questions)\s*</h2>(.*?)(?=<h2[\s>]|$)~is', $content, $m)) {
+        return [];
+    }
+    $pairs = [];
+    if (preg_match_all('~<h3[^>]*>(.*?)</h3>(.*?)(?=<h3[\s>]|$)~is', $m[1], $qa, PREG_SET_ORDER)) {
+        foreach ($qa as $row) {
+            $q = trim(wp_strip_all_tags($row[1]));
+            $a = trim(preg_replace('~\s+~', ' ', wp_strip_all_tags($row[2])));
+            if ($q !== '' && $a !== '') {
+                $pairs[] = [$q, $a];
+            }
+        }
+    }
+    return $pairs;
+}
+
+add_action('wp_footer', static function () {
+    if (is_admin() || !is_singular('post')) {
+        return;
+    }
+    $items = mbgroupltd_extract_post_faqs(get_post_field('post_content', get_queried_object_id()));
+    if (!$items) {
+        return;
+    }
+    $entities = [];
+    foreach ($items as $item) {
+        $entities[] = [
+            '@type' => 'Question',
+            'name' => $item[0],
+            'acceptedAnswer' => ['@type' => 'Answer', 'text' => $item[1]],
+        ];
+    }
+    $block = [
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        '@id' => get_permalink() . '#faq',
+        'mainEntity' => $entities,
+    ];
+    echo '<script type="application/ld+json">' . wp_json_encode($block, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
+}, 5);
+
 add_action('wp_footer', static function () {
     if (is_admin()) {
         return;
