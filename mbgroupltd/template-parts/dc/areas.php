@@ -7,18 +7,10 @@
         $dc_home = static fn($path) => esc_url(home_url($path));
         $dc_areas = [
             ['London', '/boiler-installation-london/'],
-            ['Bristol', '/boiler-installation-bristol/'],
-            ['Birmingham', '/boiler-installation-birmingham/'],
-            ['Manchester', '/boiler-installation-manchester/'],
-            ['Leeds', '/boiler-installation-leeds/'],
-            ['Coventry', '/boiler-installation-coventry/'],
-            ['Nottingham', '/boiler-installation-nottingham/'],
             ['Surrey', '/boiler-installation-surrey/'],
             ['Bromley', '/boiler-installation-bromley/'],
-            ['Gloucester', '/boiler-installation-gloucester/'],
             ['Southampton', '/boiler-installation-southampton/'],
             ['Kent', '/boiler-installation-kent/'],
-            ['Liverpool', '/boiler-installation-liverpool/'],
             ['North London', '/boiler-installation-north-london/'],
             ['Potters Bar', '/boiler-installation-potters-bar/'],
             ['View all areas', '/service-areas/'],

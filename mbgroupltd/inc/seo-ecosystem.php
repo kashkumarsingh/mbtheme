@@ -30,6 +30,31 @@ if (!function_exists('mbgroupltd_seo_locations')) {
     }
 }
 
+if (!function_exists('mbgroupltd_out_of_area_locations')) {
+    /**
+     * Cities outside the London plus roughly 70 to 80 mile service radius.
+     * Their location pages 301 to the London page for the same service.
+     */
+    function mbgroupltd_out_of_area_locations()
+    {
+        return ['bristol', 'birmingham', 'manchester', 'leeds', 'liverpool', 'sheffield', 'cardiff', 'nottingham', 'leicester', 'coventry', 'gloucester'];
+    }
+}
+
+if (!function_exists('mbgroupltd_out_of_area_target')) {
+    /**
+     * London equivalent for an out-of-area location path, or null when the path is in area.
+     */
+    function mbgroupltd_out_of_area_target($path)
+    {
+        $cities = implode('|', mbgroupltd_out_of_area_locations());
+        if (preg_match('#^/(boiler-installation|boiler-repair|boiler-service|emergency-boiler-repair)-(?:' . $cities . ')/$#', (string) $path, $m)) {
+            return '/' . $m[1] . '-london/';
+        }
+        return null;
+    }
+}
+
 if (!function_exists('mbgroupltd_service_hub_path')) {
     function mbgroupltd_service_hub_path($service_type)
     {
@@ -338,6 +363,11 @@ if (!function_exists('mbgroupltd_legacy_seo_redirects')) {
         }
 
         $path = trailingslashit(strtolower((string) wp_parse_url($request_uri, PHP_URL_PATH)));
+        if (($out_of_area = mbgroupltd_out_of_area_target($path)) !== null) {
+            wp_safe_redirect(home_url($out_of_area), 301);
+            exit;
+        }
+
         $redirects = [
             '/boiler-installation-leeds-get-repair-and-maintenance-services/' => '/boiler-installation-leeds/',
             '/boiler-installation-london-10-years-parts-labour-guarantee/' => '/boiler-installation-london/',
@@ -363,6 +393,7 @@ if (!function_exists('mbgroupltd_legacy_seo_redirects')) {
         ];
 
         if (isset($redirects[$path])) {
+            $redirects[$path] = mbgroupltd_out_of_area_target($redirects[$path]) ?? $redirects[$path];
             wp_safe_redirect(home_url($redirects[$path]), 301);
             exit;
         }
@@ -382,6 +413,7 @@ if (!function_exists('mbgroupltd_legacy_seo_redirects')) {
                     $target = '/' . $city_slug . '/';
                 }
             }
+            $target = mbgroupltd_out_of_area_target($target) ?? $target;
             wp_safe_redirect(home_url($target), 301);
             exit;
         }
@@ -441,7 +473,13 @@ add_action('init', 'mbgroupltd_use_blog_prefix_permalinks', 5);
  */
 add_filter('wpseo_exclude_from_sitemap_by_post_ids', static function ($ids) {
     $ids = is_array($ids) ? $ids : [];
-    foreach (['boiler-guide', 'boiler-install-repair-in-north-london'] as $slug) {
+    $slugs = ['boiler-guide', 'boiler-install-repair-in-north-london'];
+    foreach (mbgroupltd_out_of_area_locations() as $city) {
+        foreach (['boiler-installation', 'boiler-repair', 'boiler-service', 'emergency-boiler-repair'] as $service) {
+            $slugs[] = $service . '-' . $city;
+        }
+    }
+    foreach ($slugs as $slug) {
         $page = get_page_by_path($slug, OBJECT, 'page');
         if ($page instanceof WP_Post) {
             $ids[] = $page->ID;

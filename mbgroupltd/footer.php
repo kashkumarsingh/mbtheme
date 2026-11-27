@@ -40,9 +40,9 @@
                 <b class="dc-footer__heading">LOCATIONS</b>
                 <div class="dc-footer__links">
                     <a href="<?php echo esc_url(home_url('/boiler-installation-london/')); ?>">London</a>
-                    <a href="<?php echo esc_url(home_url('/boiler-installation-bristol/')); ?>">Bristol</a>
-                    <a href="<?php echo esc_url(home_url('/boiler-installation-birmingham/')); ?>">Birmingham</a>
-                    <a href="<?php echo esc_url(home_url('/boiler-installation-manchester/')); ?>">Manchester</a>
+                    <a href="<?php echo esc_url(home_url('/boiler-installation-surrey/')); ?>">Surrey</a>
+                    <a href="<?php echo esc_url(home_url('/boiler-installation-kent/')); ?>">Kent</a>
+                    <a href="<?php echo esc_url(home_url('/boiler-installation-north-london/')); ?>">North London</a>
                     <a href="<?php echo esc_url(home_url('/service-areas/')); ?>">All areas</a>
                 </div>
             </div>

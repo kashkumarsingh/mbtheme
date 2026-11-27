@@ -5,7 +5,7 @@ if (!function_exists('mbgroupltd_render_boiler_installation_location_page')) {
         $location_slug = sanitize_title($location_slug);
         $location_label = $location_label ?: ucwords(str_replace('-', ' ', $location_slug));
         $dc_quote = esc_url(home_url('/quote/'));
-        $dc_others = ['london' => 'London', 'bristol' => 'Bristol', 'birmingham' => 'Birmingham', 'manchester' => 'Manchester', 'leeds' => 'Leeds', 'coventry' => 'Coventry', 'nottingham' => 'Nottingham', 'surrey' => 'Surrey'];
+        $dc_others = ['london' => 'London', 'surrey' => 'Surrey', 'kent' => 'Kent', 'bromley' => 'Bromley', 'north-london' => 'North London', 'southampton' => 'Southampton'];
         unset($dc_others[$location_slug]);
         $dc_others = array_slice($dc_others, 0, 4, true);
         ?>
