@@ -7,6 +7,8 @@
         $dc_home = static fn($path) => esc_url(home_url($path));
         $dc_areas = [
             ['London', '/boiler-installation-london/'],
+            ['Manchester', '/boiler-installation-manchester/'],
+            ['Leicester', '/boiler-installation-leicester/'],
             ['Surrey', '/boiler-installation-surrey/'],
             ['Bromley', '/boiler-installation-bromley/'],
             ['Southampton', '/boiler-installation-southampton/'],

@@ -74,7 +74,7 @@ if (!function_exists('mbgroupltd_render_location_hub_page')) {
                     <div class="dc-areas__grid">
                         <?php
                         $dc_home = static fn($path) => esc_url(home_url($path));
-                        foreach ([['London', '/boiler-installation-london/'], ['Surrey', '/boiler-installation-surrey/'], ['Bromley', '/boiler-installation-bromley/'], ['Southampton', '/boiler-installation-southampton/'], ['Kent', '/boiler-installation-kent/'], ['North London', '/boiler-installation-north-london/'], ['Potters Bar', '/boiler-installation-potters-bar/'], ['View all areas', '/service-areas/'], ['Repair near me', '/boiler-repair-near-me/']] as $dc_a) :
+                        foreach ([['London', '/boiler-installation-london/'], ['Manchester', '/boiler-installation-manchester/'], ['Leicester', '/boiler-installation-leicester/'], ['Surrey', '/boiler-installation-surrey/'], ['Bromley', '/boiler-installation-bromley/'], ['Southampton', '/boiler-installation-southampton/'], ['Kent', '/boiler-installation-kent/'], ['North London', '/boiler-installation-north-london/'], ['Potters Bar', '/boiler-installation-potters-bar/'], ['View all areas', '/service-areas/'], ['Repair near me', '/boiler-repair-near-me/']] as $dc_a) :
                         ?>
                         <a class="dc-card dc-areas__card" href="<?php echo $dc_home($dc_a[1]); ?>"><?php echo esc_html($dc_a[0]); ?></a>
                         <?php endforeach; ?>
