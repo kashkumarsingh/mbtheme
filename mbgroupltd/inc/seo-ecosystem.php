@@ -392,6 +392,13 @@ if (!function_exists('mbgroupltd_legacy_seo_redirects')) {
             '/service/boiler-service-london/' => '/boiler-service-london/',
             '/boiler-service-sheffield-2/' => '/boiler-service-sheffield/',
             '/worcester-bosch-boiler-support/' => '/boiler-repair/',
+            '/boiler-repair-north-london-2/' => '/boiler-repair-north-london/',
+            '/boiler-service-cost/' => '/service-plan/',
+            '/boiler-service-plans/' => '/service-plan/',
+            '/whymeraboiler/243/' => '/about-us/',
+            '/blog/boiler-installation-london-your-essential-guide-to-efficient-heating/' => '/blog/',
+            '/blog/experience-top-quality-vaillant-boiler-installation-with-meraboiler/' => '/blog/',
+            '/blog/vaillant-boiler-installation-checklist-before-during-and-after-your-comprehensive-guide/' => '/blog/',
         ];
 
         if (isset($redirects[$path])) {
