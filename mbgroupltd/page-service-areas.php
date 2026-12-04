@@ -9,6 +9,8 @@ $dc_map_areas = [
     ['hertfordshire', 'Hertfordshire', ['Hertfordshire'], '73.50%', '77.00%', 'hertfordshire'],
     ['leicester', 'Leicester', ['Leicester'], '69.50%', '69.50%', 'leicester'],
     ['manchester', 'Manchester', ['Manchester'], '58.81%', '59.10%', 'manchester'],
+    ['birmingham', 'Birmingham', ['Birmingham'], '62.10%', '71.50%', 'birmingham'],
+    ['leeds', 'Leeds', ['Leeds'], '65.50%', '55.10%', 'leeds'],
     ['southampton', 'Southampton', ['Southampton'], '66.95%', '87.67%', 'southampton'],
 ];
 ?>
@@ -85,7 +87,7 @@ $dc_map_areas = [
                         <?php
                         $dc_groups = [
                             ['London and the South East', [['London', '/boiler-installation-london/'], ['North London', '/boiler-installation-north-london/'], ['Potters Bar', '/boiler-installation-potters-bar/'], ['Bromley', '/boiler-installation-bromley/'], ['Surrey', '/boiler-installation-surrey/'], ['Kent', '/boiler-installation-kent/'], ['Southampton', '/boiler-installation-southampton/'], ['Hertfordshire', '/quote/']]],
-                            ['Midlands and North', [['Leicester', '/boiler-installation-leicester/'], ['Manchester', '/boiler-installation-manchester/']]],
+                            ['Midlands and North', [['Birmingham', '/boiler-installation-birmingham/'], ['Leeds', '/boiler-installation-leeds/'], ['Leicester', '/boiler-installation-leicester/'], ['Manchester', '/boiler-installation-manchester/']]],
                         ];
                         foreach ($dc_groups as $dc_g) :
                         ?>

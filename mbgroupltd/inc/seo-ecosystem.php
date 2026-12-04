@@ -38,7 +38,7 @@ if (!function_exists('mbgroupltd_out_of_area_locations')) {
      */
     function mbgroupltd_out_of_area_locations()
     {
-        return ['bristol', 'birmingham', 'leeds', 'liverpool', 'sheffield', 'cardiff', 'nottingham', 'coventry', 'gloucester'];
+        return ['bristol', 'liverpool', 'sheffield', 'cardiff', 'nottingham', 'coventry', 'gloucester'];
     }
 }
 

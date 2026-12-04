@@ -9,6 +9,8 @@
             ['London', '/boiler-installation-london/'],
             ['Manchester', '/boiler-installation-manchester/'],
             ['Leicester', '/boiler-installation-leicester/'],
+            ['Birmingham', '/boiler-installation-birmingham/'],
+            ['Leeds', '/boiler-installation-leeds/'],
             ['Surrey', '/boiler-installation-surrey/'],
             ['Bromley', '/boiler-installation-bromley/'],
             ['Southampton', '/boiler-installation-southampton/'],
