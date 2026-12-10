@@ -1,14 +1,14 @@
 /* Christmas decoration (whole site). Loaded by inc/christmas.php. */
 
-/* Candy-stripe edge along the bottom of the header bar: brand red and brand green
-   (the --dc tokens) with white, so it reads as Christmas and matches the logo. */
+/* Candy-stripe edge along the bottom of the header bar: light tints of the brand
+   red and green with white, for a softer Christmas look. */
 .has-christmas .dc-header__bar {
-    border-bottom: 4px solid transparent;
+    border-bottom: 3px solid transparent;
     border-image: repeating-linear-gradient(45deg,
-        var(--dc-red, #c8102e) 0 12px,
+        #f4818f 0 12px,
         #fff 12px 24px,
-        var(--dc-green, #0f7a40) 24px 36px,
-        #fff 36px 48px) 4;
+        #8fd3a8 24px 36px,
+        #fff 36px 48px) 3;
 }
 
 /* Christmas ornaments (baubles, candy cane, star, holly, bell) hanging from the
