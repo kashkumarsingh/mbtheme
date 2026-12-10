@@ -2,7 +2,7 @@
 (function () {
     'use strict';
 
-    // Hide the header lights and candy stripe once the page is scrolled and the
+    // Hide the header ornaments and candy stripe once the page is scrolled and the
     // header is stuck to the top of the screen.
     var root = document.body;
     var ticking = false;

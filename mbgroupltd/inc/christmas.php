@@ -1,6 +1,6 @@
 <?php
 /**
- * Christmas decoration for the whole site: falling snow and a string of lights
+ * Christmas decoration for the whole site: falling snow and ornaments hanging from the header
  * under the header. Switches itself off after 6 January.
  *
  * To turn it off earlier, delete the require_once line for this file in
