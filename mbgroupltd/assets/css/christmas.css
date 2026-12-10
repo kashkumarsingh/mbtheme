@@ -1,30 +1,31 @@
 /* Christmas decoration (home page only). Loaded by inc/christmas.php. */
 
-/* String of lights hanging under the sticky header. */
+/* Candy-stripe edge along the bottom of the header bar. */
+.has-christmas .dc-header__bar {
+    border-bottom: 4px solid transparent;
+    border-image: repeating-linear-gradient(135deg, #c8102e 0 10px, #fff 10px 20px, #0f7a40 20px 30px, #fff 30px 40px) 4;
+}
+
+/* Swags of lights hanging from the header. */
+.has-christmas .dc-header {
+    position: sticky;
+}
 .has-christmas .dc-header::after {
     content: "";
     position: absolute;
     left: 0;
     right: 0;
     top: 100%;
-    height: 22px;
+    height: 26px;
     pointer-events: none;
     z-index: 2;
-    /* wire */
-    background:
-        radial-gradient(circle at 50% 0, #c8102e 0 5px, transparent 5.5px) 0 7px / 120px 22px repeat-x,
-        radial-gradient(circle at 50% 0, #f5c518 0 5px, transparent 5.5px) 24px 7px / 120px 22px repeat-x,
-        radial-gradient(circle at 50% 0, #0f7a40 0 5px, transparent 5.5px) 48px 7px / 120px 22px repeat-x,
-        radial-gradient(circle at 50% 0, #1f5fbf 0 5px, transparent 5.5px) 72px 7px / 120px 22px repeat-x,
-        radial-gradient(circle at 50% 0, #f08a24 0 5px, transparent 5.5px) 96px 7px / 120px 22px repeat-x,
-        linear-gradient(#3b3b3b, #3b3b3b) 0 0 / 100% 2px no-repeat;
-    animation: mb-xmas-twinkle 1.8s ease-in-out infinite alternate;
-    filter: drop-shadow(0 0 4px rgba(255, 220, 120, .55));
+    background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='100'%20height='26'%20viewBox='0%200%20100%2026'%3E%3Cpath%20d='M0%201Q50%2021%20100%201'%20fill='none'%20stroke='%232b2b2b'%20stroke-width='1.6'/%3E%3Crect%20x='8.4'%20y='4.6'%20width='3.2'%20height='3.2'%20rx='.6'%20fill='%232b2b2b'/%3E%3Cellipse%20cx='10.0'%20cy='12.6'%20rx='3.6'%20ry='5'%20fill='%23e5233f'/%3E%3Cellipse%20cx='8.9'%20cy='11.0'%20rx='1'%20ry='1.7'%20fill='%23fff'%20opacity='.55'/%3E%3Crect%20x='28.4'%20y='9.4'%20width='3.2'%20height='3.2'%20rx='.6'%20fill='%232b2b2b'/%3E%3Cellipse%20cx='30.0'%20cy='17.4'%20rx='3.6'%20ry='5'%20fill='%23f5c518'/%3E%3Cellipse%20cx='28.9'%20cy='15.8'%20rx='1'%20ry='1.7'%20fill='%23fff'%20opacity='.55'/%3E%3Crect%20x='48.4'%20y='11.0'%20width='3.2'%20height='3.2'%20rx='.6'%20fill='%232b2b2b'/%3E%3Cellipse%20cx='50.0'%20cy='19.0'%20rx='3.6'%20ry='5'%20fill='%2317a35a'/%3E%3Cellipse%20cx='48.9'%20cy='17.4'%20rx='1'%20ry='1.7'%20fill='%23fff'%20opacity='.55'/%3E%3Crect%20x='68.4'%20y='9.4'%20width='3.2'%20height='3.2'%20rx='.6'%20fill='%232b2b2b'/%3E%3Cellipse%20cx='70.0'%20cy='17.4'%20rx='3.6'%20ry='5'%20fill='%232f7de1'/%3E%3Cellipse%20cx='68.9'%20cy='15.8'%20rx='1'%20ry='1.7'%20fill='%23fff'%20opacity='.55'/%3E%3Crect%20x='88.4'%20y='4.6'%20width='3.2'%20height='3.2'%20rx='.6'%20fill='%232b2b2b'/%3E%3Cellipse%20cx='90.0'%20cy='12.6'%20rx='3.6'%20ry='5'%20fill='%23f08a24'/%3E%3Cellipse%20cx='88.9'%20cy='11.0'%20rx='1'%20ry='1.7'%20fill='%23fff'%20opacity='.55'/%3E%3C/svg%3E") 0 0 / 100px 26px repeat-x;
+    animation: mb-xmas-twinkle 1.6s ease-in-out infinite alternate;
 }
 
 @keyframes mb-xmas-twinkle {
-    from { opacity: 1; }
-    to   { opacity: .6; }
+    from { filter: brightness(1) drop-shadow(0 0 3px rgba(255, 210, 120, .7)); }
+    to   { filter: brightness(.8) drop-shadow(0 0 1px rgba(255, 210, 120, .3)); }
 }
 
 /* Snow layer. Flakes are created by christmas.js. */
