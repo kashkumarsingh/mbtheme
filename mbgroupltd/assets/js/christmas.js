@@ -1,4 +1,4 @@
-/* Falling snow for the home page Christmas decoration. */
+/* Falling snow for the Christmas decoration. */
 (function () {
     'use strict';
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

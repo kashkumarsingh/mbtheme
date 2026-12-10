@@ -1,4 +1,4 @@
-/* Christmas decoration (home page only). Loaded by inc/christmas.php. */
+/* Christmas decoration (whole site). Loaded by inc/christmas.php. */
 
 /* Swags of lights hanging from the header. Each bulb pulses in turn (the
    animation lives inside the SVG, so it costs no layout or paint work). */

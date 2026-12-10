@@ -1,6 +1,6 @@
 <?php
 /**
- * Christmas decoration for the home page: falling snow and a string of lights
+ * Christmas decoration for the whole site: falling snow and a string of lights
  * under the header. Switches itself off after 6 January.
  *
  * To turn it off earlier, delete the require_once line for this file in
@@ -17,7 +17,7 @@ function mbgroupltd_christmas_active() {
     // Active 1 December to 6 January (London time).
     $in_season = ($month === 12) || ($month === 1 && (int) gmdate('j', $now) <= 6);
 
-    return (bool) apply_filters('mbgroupltd_christmas_active', $in_season && is_front_page());
+    return (bool) apply_filters('mbgroupltd_christmas_active', $in_season);
 }
 
 add_action('wp_enqueue_scripts', static function () {
