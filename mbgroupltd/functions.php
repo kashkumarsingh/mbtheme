@@ -5,6 +5,11 @@ if (file_exists($mbgroupltd_seo_ecosystem_file)) {
     require_once $mbgroupltd_seo_ecosystem_file;
 }
 
+$mbgroupltd_christmas_file = get_template_directory() . '/inc/christmas.php';
+if (file_exists($mbgroupltd_christmas_file)) {
+    require_once $mbgroupltd_christmas_file;
+}
+
 $mbgroupltd_performance_file = get_template_directory() . '/inc/performance.php';
 if (file_exists($mbgroupltd_performance_file)) {
     require_once $mbgroupltd_performance_file;

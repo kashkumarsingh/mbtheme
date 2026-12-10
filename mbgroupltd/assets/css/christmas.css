@@ -1,0 +1,59 @@
+/* Christmas decoration (home page only). Loaded by inc/christmas.php. */
+
+/* String of lights hanging under the sticky header. */
+.has-christmas .dc-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 22px;
+    pointer-events: none;
+    z-index: 2;
+    /* wire */
+    background:
+        radial-gradient(circle at 50% 0, #c8102e 0 5px, transparent 5.5px) 0 7px / 120px 22px repeat-x,
+        radial-gradient(circle at 50% 0, #f5c518 0 5px, transparent 5.5px) 24px 7px / 120px 22px repeat-x,
+        radial-gradient(circle at 50% 0, #0f7a40 0 5px, transparent 5.5px) 48px 7px / 120px 22px repeat-x,
+        radial-gradient(circle at 50% 0, #1f5fbf 0 5px, transparent 5.5px) 72px 7px / 120px 22px repeat-x,
+        radial-gradient(circle at 50% 0, #f08a24 0 5px, transparent 5.5px) 96px 7px / 120px 22px repeat-x,
+        linear-gradient(#3b3b3b, #3b3b3b) 0 0 / 100% 2px no-repeat;
+    animation: mb-xmas-twinkle 1.8s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 4px rgba(255, 220, 120, .55));
+}
+
+@keyframes mb-xmas-twinkle {
+    from { opacity: 1; }
+    to   { opacity: .6; }
+}
+
+/* Snow layer. Flakes are created by christmas.js. */
+.mb-snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 40;
+}
+.mb-snow__flake {
+    position: absolute;
+    top: -12px;
+    color: #fff;
+    text-shadow: 0 0 3px rgba(31, 95, 191, .55), 0 0 1px rgba(11, 42, 91, .6);
+    line-height: 1;
+    user-select: none;
+    animation-name: mb-snow-fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform;
+}
+
+@keyframes mb-snow-fall {
+    from { transform: translate3d(0, -5vh, 0); }
+    to   { transform: translate3d(var(--mb-drift, 30px), 105vh, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mb-snow { display: none; }
+    .has-christmas .dc-header::after { animation: none; }
+}
