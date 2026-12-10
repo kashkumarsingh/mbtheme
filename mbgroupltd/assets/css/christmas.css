@@ -1,5 +1,11 @@
 /* Christmas decoration (whole site). Loaded by inc/christmas.php. */
 
+/* Candy-stripe edge along the bottom of the header bar (gold, white and brand blue). */
+.has-christmas .dc-header__bar {
+    border-bottom: 3px solid transparent;
+    border-image: repeating-linear-gradient(135deg, #f5c518 0 8px, #fff 8px 16px, #1f5fbf 16px 24px, #fff 24px 32px) 3;
+}
+
 /* Swags of lights hanging from the header. Each bulb pulses in turn (the
    animation lives inside the SVG, so it costs no layout or paint work). */
 .has-christmas .dc-header {
