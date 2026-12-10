@@ -4,7 +4,7 @@ $dc_quote = esc_url(home_url('/quote/'));
 $dc_promo_slides = [
     [
         'theme' => 'dark',
-        'flag' => 'WINTER OFFER',
+        'flag' => 'CHRISTMAS OFFER',
         'flag_class' => 'dc-promo__flag--red',
         'ends' => 'Limited-time offer',
         'title' => 'Bosch Greenstar 25kW, fully fitted',
