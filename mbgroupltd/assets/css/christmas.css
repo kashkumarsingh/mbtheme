@@ -1,11 +1,5 @@
 /* Christmas decoration (home page only). Loaded by inc/christmas.php. */
 
-/* Candy-stripe edge along the bottom of the header bar. */
-.has-christmas .dc-header__bar {
-    border-bottom: 4px solid transparent;
-    border-image: repeating-linear-gradient(135deg, #c8102e 0 10px, #fff 10px 20px, #0f7a40 20px 30px, #fff 30px 40px) 4;
-}
-
 /* Swags of lights hanging from the header. Each bulb pulses in turn (the
    animation lives inside the SVG, so it costs no layout or paint work). */
 .has-christmas .dc-header {
