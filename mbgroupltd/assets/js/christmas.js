@@ -14,7 +14,7 @@
         f.className = 'mb-snow__flake';
         f.textContent = glyphs[i % glyphs.length];
         f.style.left = (Math.random() * 100) + '%';
-        f.style.fontSize = (8 + Math.random() * 14) + 'px';
+        f.style.fontSize = (10 + Math.random() * 16) + 'px';
         f.style.opacity = (0.55 + Math.random() * 0.45).toFixed(2);
         f.style.animationDuration = (9 + Math.random() * 11).toFixed(1) + 's';
         f.style.animationDelay = (-Math.random() * 20).toFixed(1) + 's';
