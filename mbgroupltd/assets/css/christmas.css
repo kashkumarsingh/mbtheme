@@ -52,7 +52,7 @@
     position: absolute;
     top: -12px;
     color: #fff;
-    text-shadow: 0 0 2px #1f5fbf, 0 0 5px rgba(31, 95, 191, .85), 0 1px 1px rgba(11, 42, 91, .7);
+    text-shadow: 0 0 2px rgba(31, 95, 191, .8), 0 0 4px rgba(31, 95, 191, .35);
     line-height: 1;
     user-select: none;
     animation-name: mb-snow-fall;
