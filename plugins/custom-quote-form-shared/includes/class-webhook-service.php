@@ -106,6 +106,22 @@ class CQF_Webhook_Service {
     }
 
     /**
+     * UK mobile without the country code or leading zero (e.g. 7590937772).
+     * For systems like Commusoft that add the +44 themselves.
+     * Non-UK numbers are returned unchanged (international format).
+     *
+     * @param string $international Number in international format (e.g. +447590937772)
+     * @return string
+     */
+    private static function national_mobile($international) {
+        $international = (string) $international;
+        if (strpos($international, '+44') === 0) {
+            return ltrim(substr($international, 3), '0');
+        }
+        return $international;
+    }
+
+    /**
      * Build webhook payload for quote form wizard.
      * Flat structure so Zapier gets the same top-level keys as the homepage form.
      *
@@ -130,6 +146,7 @@ class CQF_Webhook_Service {
             'email'                  => $formData['email'] ?? '',
             'mobile'                 => $formData['mobile'] ?? '',
             'mobile_international'   => $formData['mobile_international'] ?? '',
+            'mobile_national'        => self::national_mobile( $formData['mobile_international'] ?? '' ),
             'mobile_whatsapp_url'    => $formData['mobile_whatsapp_url'] ?? '',
             'postal_code'            => $formData['postcode'] ?? '',
             'address'                => $address,
@@ -190,6 +207,7 @@ class CQF_Webhook_Service {
             'email'                  => $formData['cust_email'] ?? '',
             'mobile'                 => $formData['cust_mobile'] ?? '',
             'mobile_international'   => $formData['cust_mobile_international'] ?? '',
+            'mobile_national'        => self::national_mobile( $formData['cust_mobile_international'] ?? '' ),
             'mobile_whatsapp_url'    => $formData['cust_mobile_whatsapp_url'] ?? '',
             'postal_code'            => $formData['cust_pin'] ?? '',
             'address'                => $formData['cust_address'] ?? '',
