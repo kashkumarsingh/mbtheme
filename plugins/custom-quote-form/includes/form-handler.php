@@ -46,7 +46,7 @@ class QuoteFormHandler {
         // Generate token for transfer to wizard
         $transfer_token = wp_generate_password(32, false);
         $transient_key = 'cqf_transfer_' . $transfer_token;
-        set_transient($transient_key, $formData, 600); // 10 minutes expiry
+        set_transient($transient_key, array_merge($formData, ['cqf_submission_id' => $submission_id ? (int) $submission_id : 0]), 600); // 10 minutes expiry
 
         // Send success response IMMEDIATELY (before slow email sending)
         error_log('CQF: Sending success response');

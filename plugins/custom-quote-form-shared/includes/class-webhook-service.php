@@ -86,6 +86,26 @@ class CQF_Webhook_Service {
     }
     
     /**
+     * Split a full name into first name(s) and surname.
+     * Surname is the last word; with a single word it is used as the surname
+     * (Commusoft requires a surname) and first name is left empty.
+     *
+     * @param string $full_name Full name
+     * @return array [first_name, surname]
+     */
+    private static function split_name($full_name) {
+        $full_name = trim(preg_replace('/\s+/', ' ', (string) $full_name));
+        if ($full_name === '') {
+            return ['', ''];
+        }
+        $pos = strrpos($full_name, ' ');
+        if ($pos === false) {
+            return ['', $full_name];
+        }
+        return [substr($full_name, 0, $pos), substr($full_name, $pos + 1)];
+    }
+
+    /**
      * Build webhook payload for quote form wizard.
      * Flat structure so Zapier gets the same top-level keys as the homepage form.
      *
@@ -97,6 +117,7 @@ class CQF_Webhook_Service {
         $site_name = $formData['site_name'] ?? get_bloginfo('name');
         $site_url  = $formData['site_url'] ?? get_site_url();
         $address   = ! empty( $formData['street'] ) ? trim( $formData['street'] . ' ' . ( $formData['postcode'] ?? '' ) ) : ( $formData['postcode'] ?? '' );
+        list( $first_name, $surname ) = self::split_name( $formData['full_name'] ?? '' );
 
         return [
             'site'                   => $site_name,
@@ -104,16 +125,22 @@ class CQF_Webhook_Service {
             'submitted_at_utc'       => $formData['submitted_at_utc'] ?? current_time('mysql', true),
             'service_type'           => $formData['service_type'] ?? '',
             'full_name'              => $formData['full_name'] ?? '',
+            'first_name'             => $first_name,
+            'surname'                => $surname,
             'email'                  => $formData['email'] ?? '',
             'mobile'                 => $formData['mobile'] ?? '',
             'mobile_international'   => $formData['mobile_international'] ?? '',
             'mobile_whatsapp_url'    => $formData['mobile_whatsapp_url'] ?? '',
             'postal_code'            => $formData['postcode'] ?? '',
             'address'                => $address,
+            'address_line_1'         => $formData['street'] ?? '',
             'utm_source'             => '', // wizard doesn't collect utm_source by default
             'querystring'            => isset( $_SERVER['QUERY_STRING'] ) ? $_SERVER['QUERY_STRING'] : '',
             'form_type'              => 'quote-form-wizard',
             'submission_id'          => $submission_id ?: null,
+            // 'yes' when the visitor arrived from the homepage form (already sent as its own webhook)
+            'from_homepage'          => ! empty( $formData['from_homepage'] ) ? 'yes' : 'no',
+            'homepage_submission_id' => $formData['homepage_submission_id'] ?? '',
             'owner_type'             => $formData['owner_type'] ?? '',
             'hear_about_us'          => $formData['hear_about_us'] ?? '',
             'boiler_age'             => $formData['boiler_age'] ?? '',
@@ -150,6 +177,7 @@ class CQF_Webhook_Service {
     public static function build_regular_payload($formData, $submission_id = null) {
         $site_name = $formData['site_name'] ?? get_bloginfo('name');
         $site_url  = $formData['site_url'] ?? get_site_url();
+        list( $first_name, $surname ) = self::split_name( $formData['cust_fullname'] ?? '' );
 
         return [
             'site'                   => $site_name,
@@ -157,12 +185,15 @@ class CQF_Webhook_Service {
             'submitted_at_utc'       => current_time('mysql', true),
             'service_type'           => $formData['service_type'] ?? '',
             'full_name'              => $formData['cust_fullname'] ?? '',
+            'first_name'             => $first_name,
+            'surname'                => $surname,
             'email'                  => $formData['cust_email'] ?? '',
             'mobile'                 => $formData['cust_mobile'] ?? '',
             'mobile_international'   => $formData['cust_mobile_international'] ?? '',
             'mobile_whatsapp_url'    => $formData['cust_mobile_whatsapp_url'] ?? '',
             'postal_code'            => $formData['cust_pin'] ?? '',
             'address'                => $formData['cust_address'] ?? '',
+            'address_line_1'         => $formData['cust_address'] ?? '',
             'utm_source'             => $formData['utm_source'] ?? '',
             'querystring'            => isset( $_SERVER['QUERY_STRING'] ) ? $_SERVER['QUERY_STRING'] : '',
             'form_type'              => 'quote-form',

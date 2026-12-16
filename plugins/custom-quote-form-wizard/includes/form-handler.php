@@ -235,6 +235,8 @@ class QuoteFormWizardHandler {
             'flue_window_distance' => sanitize_text_field($_POST['q15'] ?? ''),
             'meter_distance' => sanitize_text_field($_POST['q16'] ?? ''),
             'radiators' => sanitize_text_field($_POST['q17'] ?? ''),
+            'from_homepage' => (($_POST['from_homepage'] ?? '') === 'yes'),
+            'homepage_submission_id' => absint($_POST['homepage_submission_id'] ?? 0) ?: '',
             'site_name' => get_bloginfo('name'),
             'site_url' => get_site_url(),
             'submitted_at_utc' => current_time('mysql', true),

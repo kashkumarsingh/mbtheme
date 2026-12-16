@@ -17,6 +17,8 @@ if (!empty($transfer_token)) {
     }
 }
 
+$from_homepage = !empty($prefill_data);
+$homepage_submission_id = isset($prefill_data['cqf_submission_id']) ? (int) $prefill_data['cqf_submission_id'] : 0;
 $prefill_full_name = $prefill_data['cust_fullname'] ?? '';
 $prefill_email = $prefill_data['cust_email'] ?? '';
 $prefill_mobile = $prefill_data['cust_mobile'] ?? '';
@@ -31,6 +33,8 @@ $prefill_postcode = $prefill_data['cust_pin'] ?? '';
             <?php wp_nonce_field('quote_submit_form_wizard_nonce', 'quote_wizard_nonce'); ?>
             <input type="hidden" name="action" value="quote_submit_form_wizard">
             <input type="hidden" name="service_type" value="<?php echo esc_attr($service_type); ?>">
+            <input type="hidden" name="from_homepage" value="<?php echo $from_homepage ? 'yes' : 'no'; ?>">
+            <input type="hidden" name="homepage_submission_id" value="<?php echo $homepage_submission_id ? esc_attr($homepage_submission_id) : ''; ?>">
 
                     
             <div id="smartwizard">
