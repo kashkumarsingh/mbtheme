@@ -20,7 +20,7 @@ get_header();
                             <div><svg class="dc-tick" viewBox="0 0 24 24" fill="none" stroke="#1F5FBF" stroke-width="3" aria-hidden="true"><path d="M4 12l5 5L20 6"></path></svg> Fixed price, parts and labour included</div>
                             <div><svg class="dc-tick" viewBox="0 0 24 24" fill="none" stroke="#1F5FBF" stroke-width="3" aria-hidden="true"><path d="M4 12l5 5L20 6"></path></svg> Up to a 12-year manufacturer guarantee, depending on the model</div>
                         </div>
-                        <div class="dc-mut" style="font-size:13px;margin-top:16px;">*Price and model subject to terms and conditions. Guarantee length depends on boiler model and registration.</div>
+                        <div class="dc-mut" style="font-size:13px;margin-top:16px;">*All prices exclude VAT and vary depending on the boiler model. Subject to terms and conditions. Guarantee length depends on boiler model and registration.</div>
                     </div>
                     <div><?php get_template_part('template-parts/dc/quote-side', null, ['title' => 'Get your fixed price quote']); ?></div>
                 </div>

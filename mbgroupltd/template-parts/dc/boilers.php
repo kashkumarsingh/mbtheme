@@ -22,10 +22,11 @@ $dc_boilers_sub = isset($args['sub']) && $args['sub'] !== '' ? $args['sub'] : 'E
             <div class="dc-boiler__brand"><?php echo wp_kses_post($dc_b[1]); ?></div>
             <h3><?php echo esc_html($dc_b[2]); ?></h3>
             <div class="dc-boiler__spec"><?php echo wp_kses_post($dc_b[3]); ?></div>
-            <div class="dc-boiler__price"><span class="dc-boiler__from">From</span><strong><?php echo wp_kses_post($dc_b[4]); ?></strong><span>fully fitted</span></div>
+            <div class="dc-boiler__price"><span class="dc-boiler__from">From</span><strong><?php echo wp_kses_post($dc_b[4]); ?>*</strong><span>fully fitted</span></div>
             <a class="dc-btn" href="<?php echo $dc_quote; ?>">Get this price</a>
         </div>
         <?php endforeach; ?>
     </div>
+    <p class="dc-boilers__note">*All prices exclude VAT. Prices vary depending on the boiler model.</p>
     </div>
 </section>

@@ -86,7 +86,7 @@
             ?>
         </div>
         <div class="dc-footer__legal">
-            <p>*Price applicable for changing an existing combi boiler and does exclude VAT. T&amp;Cs Apply. &copy; <?php echo date('Y'); ?> MeraBoiler. Registered in England and Wales. Gas Safe Registered. Privacy, Terms, Cookies.</p>
+            <p>*All prices exclude VAT. Prices vary depending on the boiler model. Installation prices apply to changing an existing combi boiler. T&amp;Cs Apply. &copy; <?php echo date('Y'); ?> MeraBoiler. Registered in England and Wales. Gas Safe Registered. Privacy, Terms, Cookies.</p>
         </div>
     </div>
 </footer>

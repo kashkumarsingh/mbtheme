@@ -712,6 +712,12 @@
     color: var(--dc-muted);
 }
 
+.dc-boilers__note {
+    margin: 16px 0 0;
+    font-size: 13px;
+    color: var(--dc-muted);
+}
+
 .dc-boiler .dc-btn {
     margin-top: 8px;
     width: 100%;
