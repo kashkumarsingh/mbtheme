@@ -121,6 +121,65 @@ class CQF_Webhook_Service {
         return $international;
     }
 
+    // Service area: straight-line radius around Green Street, E7 8JT.
+    const BASE_LATITUDE  = 51.541721;
+    const BASE_LONGITUDE = 0.032416;
+    const RADIUS_MILES   = 80;
+    // Postcode areas also served even though they are outside the radius (B = Birmingham).
+    const EXTRA_POSTCODE_AREAS = ['B'];
+
+    /**
+     * Check whether a customer's postcode is inside the service area.
+     * 'unknown' (no postcode, not found, lookup down) is never treated as
+     * outside, so that a lead is not lost.
+     *
+     * @param string $postcode Postcode field
+     * @param string $address  Address text, searched if the postcode field is empty
+     * @return array ['in_service_area' => yes|no|unknown, 'distance_miles' => int|string]
+     */
+    private static function service_area($postcode, $address = '') {
+        $unknown = ['in_service_area' => 'unknown', 'distance_miles' => ''];
+        $pattern = '/\b([A-Z]{1,2}[0-9][A-Z0-9]?)\s*([0-9][A-Z]{2})\b/i';
+
+        if (!preg_match($pattern, (string) $postcode, $m) && !preg_match($pattern, (string) $address, $m)) {
+            return $unknown;
+        }
+
+        preg_match('/^[A-Z]+/', strtoupper($m[1]), $area);
+        $extra_area = in_array($area[0], self::EXTRA_POSTCODE_AREAS, true);
+        if ($extra_area) {
+            // Covered whether or not the distance lookup below works.
+            $unknown['in_service_area'] = 'yes';
+        }
+
+        $response = wp_remote_get('https://api.postcodes.io/postcodes/' . rawurlencode(strtoupper($m[1] . $m[2])), ['timeout' => 4]);
+        if (is_wp_error($response) || wp_remote_retrieve_response_code($response) !== 200) {
+            return $unknown;
+        }
+
+        $data = json_decode(wp_remote_retrieve_body($response), true);
+        if (!isset($data['result']['latitude'], $data['result']['longitude'])) {
+            return $unknown;
+        }
+
+        $miles = self::miles_from_base((float) $data['result']['latitude'], (float) $data['result']['longitude']);
+
+        return [
+            'in_service_area' => ($extra_area || $miles <= self::RADIUS_MILES) ? 'yes' : 'no',
+            'distance_miles'  => (int) round($miles),
+        ];
+    }
+
+    /** Great-circle (haversine) distance from the base, in miles. */
+    private static function miles_from_base($latitude, $longitude) {
+        $d_lat = deg2rad($latitude - self::BASE_LATITUDE);
+        $d_lon = deg2rad($longitude - self::BASE_LONGITUDE);
+        $a = pow(sin($d_lat / 2), 2)
+            + cos(deg2rad(self::BASE_LATITUDE)) * cos(deg2rad($latitude)) * pow(sin($d_lon / 2), 2);
+
+        return 3958.8 * 2 * asin(min(1, sqrt($a)));
+    }
+
     /**
      * Build webhook payload for quote form wizard.
      * Flat structure so Zapier gets the same top-level keys as the homepage form.
@@ -134,6 +193,7 @@ class CQF_Webhook_Service {
         $site_url  = $formData['site_url'] ?? get_site_url();
         $address   = ! empty( $formData['street'] ) ? trim( $formData['street'] . ' ' . ( $formData['postcode'] ?? '' ) ) : ( $formData['postcode'] ?? '' );
         list( $first_name, $surname ) = self::split_name( $formData['full_name'] ?? '' );
+        $area = self::service_area( $formData['postcode'] ?? '', $formData['street'] ?? '' );
 
         return [
             'site'                   => $site_name,
@@ -149,6 +209,8 @@ class CQF_Webhook_Service {
             'mobile_national'        => self::national_mobile( $formData['mobile_international'] ?? '' ),
             'mobile_whatsapp_url'    => $formData['mobile_whatsapp_url'] ?? '',
             'postal_code'            => $formData['postcode'] ?? '',
+            'in_service_area'        => $area['in_service_area'],
+            'distance_miles'         => $area['distance_miles'],
             'address'                => $address,
             'address_line_1'         => $formData['street'] ?? '',
             'utm_source'             => '', // wizard doesn't collect utm_source by default
@@ -195,6 +257,7 @@ class CQF_Webhook_Service {
         $site_name = $formData['site_name'] ?? get_bloginfo('name');
         $site_url  = $formData['site_url'] ?? get_site_url();
         list( $first_name, $surname ) = self::split_name( $formData['cust_fullname'] ?? '' );
+        $area = self::service_area( $formData['cust_pin'] ?? '', $formData['cust_address'] ?? '' );
 
         return [
             'site'                   => $site_name,
@@ -210,6 +273,8 @@ class CQF_Webhook_Service {
             'mobile_national'        => self::national_mobile( $formData['cust_mobile_international'] ?? '' ),
             'mobile_whatsapp_url'    => $formData['cust_mobile_whatsapp_url'] ?? '',
             'postal_code'            => $formData['cust_pin'] ?? '',
+            'in_service_area'        => $area['in_service_area'],
+            'distance_miles'         => $area['distance_miles'],
             'address'                => $formData['cust_address'] ?? '',
             'address_line_1'         => $formData['cust_address'] ?? '',
             'utm_source'             => $formData['utm_source'] ?? '',
