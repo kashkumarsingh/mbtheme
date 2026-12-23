@@ -12,10 +12,10 @@ $dc_boilers_sub = isset($args['sub']) && $args['sub'] !== '' ? $args['sub'] : 'E
         $dc_boilers = [
             ['boiler-bosch-greenstar.png', 'Worcester Bosch &bull; Combi', 'Greenstar', [25, 30], '7-year guarantee', '&pound;1,890&ndash;&pound;2,450'],
             ['vaillant-ecotec-plus.webp', 'Vaillant &bull; Combi', 'ecoTEC Plus', [26, 32, 36, 40], '7, 10 or 12-year guarantee', '&pound;2,460&ndash;&pound;3,250'],
-            ['boiler-glowworm-energy.png', 'Glow-worm &bull; Combi', 'Energy Combi', [25, 30, 35], '7-year guarantee', '&pound;1,875&ndash;&pound;2,580'],
-            ['boiler-ariston-one.png', 'Ariston &bull; Combi', 'ONE Combi', [24, 30], '5-year guarantee', '&pound;1,680&ndash;&pound;2,370'],
             ['vaillant-ecofit-pure.png', 'Vaillant &bull; Combi', 'ecoFIT pure', [25, 30, 35], '', '&pound;2,460&ndash;&pound;3,250'],
             ['vaillant-ecotec-pro.webp', 'Vaillant &bull; Combi', 'ecoTEC pro', [24, 28, 30], '', '&pound;2,460&ndash;&pound;3,250'],
+            ['boiler-glowworm-energy.png', 'Glow-worm &bull; Combi', 'Energy Combi', [25, 30, 35], '7-year guarantee', '&pound;1,875&ndash;&pound;2,580'],
+            ['boiler-ariston-one.png', 'Ariston &bull; Combi', 'ONE Combi', [24, 30], '5-year guarantee', '&pound;1,680&ndash;&pound;2,370'],
         ];
         foreach ($dc_boilers as $dc_b) :
         ?>
