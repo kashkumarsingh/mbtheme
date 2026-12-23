@@ -71,7 +71,7 @@ $dc_quote = esc_url(home_url('/quote/'));
                     $dc_faqs = [
                         ['How much does a new boiler cost?', 'A like-for-like combi swap starts from around &pound;1,680 fully fitted. Your fixed quote depends on the boiler model, controls and any pipework changes, agreed in writing before we start.'],
                         ['How long does a boiler installation take?', 'Most straightforward combi swaps are done in a day. Conversions or system moves can take two to three days. We&rsquo;ll confirm the plan at the survey.'],
-                        ['What guarantee do I get with a new boiler?', 'Up to 12 years, depending on the boiler model (5 years on Ariston, up to 10 years on Vaillant and up to 12 years on Worcester Bosch), including parts and labour once registered and subject to yearly servicing. We handle all the paperwork for you.'],
+                        ['What guarantee do I get with a new boiler?', 'Up to 12 years, depending on the boiler model (5 years on Ariston, up to 12 years on Vaillant and up to 12 years on Worcester Bosch), including parts and labour once registered and subject to yearly servicing. We handle all the paperwork for you.'],
                         ['Is a powerflush included?', 'Where your system needs it, we quote a powerflush at a fixed price before we start: a chemical, thermal and magnetic flush with inhibitor to protect the new boiler.'],
                         ['Are your engineers Gas Safe registered?', 'Yes. Every MeraBoiler engineer is Gas Safe registered. Feel free to ask to see ID on arrival.'],
                     ];
