@@ -697,19 +697,14 @@
 .dc-boiler__price {
     display: flex;
     align-items: baseline;
-    gap: 6px;
+    flex-wrap: wrap;
+    gap: 0 6px;
 }
 
 .dc-boiler__price strong {
     font-family: var(--dc-font-head);
-    font-size: 30px;
+    font-size: 26px;
     font-weight: 400;
-}
-
-.dc-boiler__from {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--dc-muted);
 }
 
 .dc-boilers__note {

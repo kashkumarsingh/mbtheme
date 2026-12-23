@@ -568,6 +568,11 @@ function mbgroupltd_theme_images()
 
 function mbgroupltd_image($key)
 {
+    // Bundled with the theme rather than the media library.
+    if ($key === 'boiler-vaillant-ecotec-plus.webp') {
+        return get_template_directory_uri() . '/assets/img/vaillant-ecotec-plus.webp';
+    }
+
     $images = mbgroupltd_theme_images();
     $file = $images[$key] ?? basename((string) $key);
     return content_url('uploads/2026/10/' . $file);
