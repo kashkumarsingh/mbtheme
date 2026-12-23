@@ -688,14 +688,41 @@
     color: var(--dc-muted);
 }
 
-.dc-service__desc,
-.dc-boiler__spec {
+.dc-service__desc {
     font-size: 14px;
     color: var(--dc-muted);
 }
 
+.dc-boiler__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dc-boiler__tag {
+    padding: 4px 10px;
+    border: 1px solid var(--dc-line);
+    border-radius: var(--dc-pill);
+    background: var(--dc-bg);
+    color: var(--dc-navy);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.dc-boiler__tag--guarantee {
+    border-color: var(--dc-green);
+    background: var(--dc-green);
+    color: var(--dc-white);
+}
+
 .dc-boiler__price {
     display: flex;
+    margin-top: auto;
+    padding-top: 6px;
     align-items: baseline;
     flex-wrap: wrap;
     gap: 0 6px;
