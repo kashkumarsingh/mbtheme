@@ -16,7 +16,6 @@ $dc_boilers_sub = isset($args['sub']) && $args['sub'] !== '' ? $args['sub'] : 'E
             ['boiler-ariston-one.png', 'Ariston &bull; Combi', 'ONE Combi', '24, 30 kW &bull; 5-year guarantee', '&pound;1,680&ndash;&pound;2,370'],
             ['vaillant-ecofit-pure.png', 'Vaillant &bull; Combi', 'ecoFIT pure', '25, 30, 35 kW', '&pound;2,460&ndash;&pound;3,250'],
             ['vaillant-ecotec-pro.webp', 'Vaillant &bull; Combi', 'ecoTEC pro', '24, 28, 30 kW', '&pound;2,460&ndash;&pound;3,250'],
-            ['vaillant-ecotec-exclusive.png', 'Vaillant &bull; Combi', 'ecoTEC exclusive', '35, 43 kW', '&pound;2,460&ndash;&pound;3,250'],
         ];
         foreach ($dc_boilers as $dc_b) :
         ?>
