@@ -697,21 +697,22 @@
 .dc-boiler__tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 4px;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
 .dc-boiler__tag {
-    padding: 4px 10px;
+    padding: 3px 7px;
     border: 1px solid var(--dc-line);
     border-radius: var(--dc-pill);
     background: var(--dc-bg);
     color: var(--dc-navy);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     line-height: 1.4;
+    white-space: nowrap;
 }
 
 .dc-boiler__price {
