@@ -130,6 +130,42 @@ add_filter('wpseo_schema_graph', static function ($graph) {
     return mbgroupltd_sanitize_entity_deep($graph);
 }, 99);
 
+/**
+ * Two blog posts still quote the old Vaillant price and guarantee. The posts
+ * live in the database, so correct the wording on output. Remove once edited.
+ */
+function mbgroupltd_update_vaillant_claims($value)
+{
+    if (is_array($value)) {
+        return array_map('mbgroupltd_update_vaillant_claims', $value);
+    }
+    if (!is_string($value)) {
+        return $value;
+    }
+
+    $replacements = [
+        'Vaillant ecoTEC Plus from £2,205 fitted with a 10-year guarantee' => 'Vaillant ecoTEC Plus from £2,460 fitted with a 7, 10 or 12-year guarantee',
+        'Vaillant boiler installation from £2,205 fitted with 10-year guarantee' => 'Vaillant boiler installation from £2,460 fitted with up to a 12-year guarantee',
+        'Expect around £2,205 fully fitted' => 'Expect £2,460 to £3,250 fully fitted',
+        'Models and 10-Year Cover' => 'Models and Up to 12-Year Cover',
+        'up to 10 years parts and labour when fitted by an accredited installer' => 'up to 12 years parts and labour when fitted by an accredited installer',
+        'what the 10-year cover' => 'what the extended cover',
+        'the headline 10-year guarantee' => 'a 7, 10 or 12-year guarantee',
+        'What the 10-year guarantee requires' => 'What the extended guarantee requires',
+        'the extended 10-year guarantee needs' => 'the extended guarantee needs',
+    ];
+
+    return str_ireplace(array_keys($replacements), array_values($replacements), $value);
+}
+
+foreach ([
+    'the_content', 'the_title', 'get_the_excerpt',
+    'wpseo_title', 'wpseo_metadesc', 'wpseo_opengraph_title', 'wpseo_opengraph_desc',
+    'wpseo_twitter_title', 'wpseo_twitter_description', 'wpseo_schema_graph',
+] as $mbgroupltd_hook) {
+    add_filter($mbgroupltd_hook, 'mbgroupltd_update_vaillant_claims', 101);
+}
+
 add_filter('wpseo_schema_organization', static function ($data) {
     $facts = mbgroupltd_entity_facts();
     unset($data['foundingDate'], $data['numberOfEmployees']);
