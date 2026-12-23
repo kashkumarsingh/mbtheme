@@ -29,7 +29,7 @@ $dc_boilers_sub = isset($args['sub']) && $args['sub'] !== '' ? $args['sub'] : 'E
                 <?php endforeach; ?>
             </ul>
             <?php if ($dc_b[4] !== '') : ?>
-            <div class="dc-boiler__tags"><span class="dc-boiler__tag dc-boiler__tag--guarantee"><?php echo esc_html($dc_b[4]); ?></span></div>
+            <div class="dc-boiler__spec"><?php echo esc_html($dc_b[4]); ?></div>
             <?php endif; ?>
             <div class="dc-boiler__price"><strong><?php echo wp_kses_post($dc_b[5]); ?>*</strong><span>fully fitted</span></div>
             <a class="dc-btn" href="<?php echo $dc_quote; ?>">Get this price</a>

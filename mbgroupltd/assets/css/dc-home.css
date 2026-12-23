@@ -688,7 +688,8 @@
     color: var(--dc-muted);
 }
 
-.dc-service__desc {
+.dc-service__desc,
+.dc-boiler__spec {
     font-size: 14px;
     color: var(--dc-muted);
 }
@@ -711,12 +712,6 @@
     font-size: 13px;
     font-weight: 700;
     line-height: 1.4;
-}
-
-.dc-boiler__tag--guarantee {
-    border-color: var(--dc-green);
-    background: var(--dc-green);
-    color: var(--dc-white);
 }
 
 .dc-boiler__price {
