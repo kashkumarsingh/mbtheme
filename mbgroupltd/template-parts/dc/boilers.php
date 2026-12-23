@@ -10,13 +10,13 @@ $dc_boilers_sub = isset($args['sub']) && $args['sub'] !== '' ? $args['sub'] : 'E
         <?php
         $dc_quote = esc_url(home_url('/quote/'));
         $dc_boilers = [
-            ['boiler-bosch-greenstar.png', 'Worcester Bosch &bull; Combi', 'Greenstar', '25&ndash;35 kW &bull; 7-year guarantee', '&pound;1,890&ndash;&pound;2,450'],
-            ['boiler-vaillant-ecotec-plus.webp', 'Vaillant &bull; Combi', 'ecoTEC Plus', '26&ndash;40 kW &bull; 10-year guarantee', '&pound;2,460&ndash;&pound;3,250'],
-            ['boiler-glowworm-energy.png', 'Glow-worm &bull; Combi', 'Energy Combi', '25&ndash;35 kW &bull; 7-year guarantee', '&pound;1,875&ndash;&pound;2,580'],
-            ['boiler-ariston-one.png', 'Ariston &bull; Combi', 'ONE Combi', '24&ndash;35 kW &bull; 5-year guarantee', '&pound;1,680&ndash;&pound;2,370'],
-            ['boiler-vaillant-ecotec.png', 'Vaillant &bull; Combi', 'ecoFIT pure', '25&ndash;35 kW', '&pound;2,460&ndash;&pound;3,250'],
-            ['boiler-vaillant-ecotec.png', 'Vaillant &bull; Combi', 'ecoTEC pro', '24&ndash;30 kW', '&pound;2,460&ndash;&pound;3,250'],
-            ['boiler-vaillant-ecotec.png', 'Vaillant &bull; Combi', 'ecoTEC exclusive', '35&ndash;43 kW', '&pound;2,460&ndash;&pound;3,250'],
+            ['boiler-bosch-greenstar.png', 'Worcester Bosch &bull; Combi', 'Greenstar', '25, 30 kW &bull; 7-year guarantee', '&pound;1,890&ndash;&pound;2,450'],
+            ['vaillant-ecotec-plus.webp', 'Vaillant &bull; Combi', 'ecoTEC Plus', '26, 32, 36, 40 kW &bull; 10-year guarantee', '&pound;2,460&ndash;&pound;3,250'],
+            ['boiler-glowworm-energy.png', 'Glow-worm &bull; Combi', 'Energy Combi', '25, 30, 35 kW &bull; 7-year guarantee', '&pound;1,875&ndash;&pound;2,580'],
+            ['boiler-ariston-one.png', 'Ariston &bull; Combi', 'ONE Combi', '24, 30 kW &bull; 5-year guarantee', '&pound;1,680&ndash;&pound;2,370'],
+            ['vaillant-ecofit-pure.png', 'Vaillant &bull; Combi', 'ecoFIT pure', '25, 30, 35 kW', '&pound;2,460&ndash;&pound;3,250'],
+            ['vaillant-ecotec-pro.webp', 'Vaillant &bull; Combi', 'ecoTEC pro', '24, 28, 30 kW', '&pound;2,460&ndash;&pound;3,250'],
+            ['vaillant-ecotec-exclusive.png', 'Vaillant &bull; Combi', 'ecoTEC exclusive', '35, 43 kW', '&pound;2,460&ndash;&pound;3,250'],
         ];
         foreach ($dc_boilers as $dc_b) :
         ?>
